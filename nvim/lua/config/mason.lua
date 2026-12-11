@@ -10,6 +10,7 @@ config.ensure_installed = {
 	"clangd", "clang-format",
 	"pyright", "black",
 	"lua-language-server",
+	"neocmakelsp",
 	-- "omnisharp",
 	"prettier",
 	"xmlformatter",

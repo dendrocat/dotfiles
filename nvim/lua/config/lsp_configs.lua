@@ -17,7 +17,13 @@ config.lua_ls = {
 }
 
 config.roslyn = {
-	cmd = { "/home/uki/.local/share/nvim/mason/bin/roslyn-language-server", "--stdio", "--daemon-mode", "--clientProcessId", tostring(vim.fn.getpid()) },
+	cmd = { "roslyn-language-server", "--stdio", "--daemon-mode", "--clientProcessId", tostring(vim.fn.getpid()) },
 	filetypes = { "cs" },
+}
+
+config.neocmakelsp = {
+	cmd = { "neocmakelsp", "stdio" },
+	filetypes = { "cmake" },
+	root_markers = { "CMakeLists.txt", ".git" },
 }
 return config

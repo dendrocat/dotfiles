@@ -10,6 +10,7 @@ local capabilities = require('cmp_nvim_lsp').default_capabilities()
 local lsps = { 'clangd', 'pyright', 'lua_ls',
 	'roslyn',
 	'qmlls',
+	'neocmakelsp'
 }
 local configs = require("config.lsp_configs")
 

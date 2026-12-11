@@ -42,7 +42,7 @@ config.formatters.black = {
 config.formatters.clang_format = {
 	args = function(_, ctx)
 		local root = vim.fs.root(ctx.filename, function(name)
-			return name == ".git" or name == ".clang-format" or name == "CMakeLists.txt"
+			return name == ".git" or name == ".clang-format"
 		end) or vim.fn.getcwd()
 		local config_path = root .. "/.clang-format"
 		local style = "{BasedOnStyle: LLVM, UseTab: Always, TabWidth: 4, IndentWidth: 4}"
