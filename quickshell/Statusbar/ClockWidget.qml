@@ -43,7 +43,7 @@ MouseArea {
 
     TimeTooltip {
         anchorItem: root
-        side: StyledPopup.WindowSide.Center
+        side: StyledTooltip.WindowSide.Center
         visible: root.containsMouse
     }
 }

@@ -14,10 +14,10 @@ PopupWindow {
         Center,
         Right
     }
-    property var side: StyledPopup.WindowSide.Left
-    property bool isLeft: side === StyledPopup.WindowSide.Left
-    property bool isCenter: side === StyledPopup.WindowSide.Center
-    property bool isRight: side === StyledPopup.WindowSide.Right
+    property var side: StyledTooltip.WindowSide.Left
+    property bool isLeft: side === StyledTooltip.WindowSide.Left
+    property bool isCenter: side === StyledTooltip.WindowSide.Center
+    property bool isRight: side === StyledTooltip.WindowSide.Right
 
     property real tooltipWidth: contentRect.implicitWidth
     property real tooltipHeight: contentRect.implicitHeight
@@ -25,8 +25,8 @@ PopupWindow {
     readonly property real hPadding: Theme.sizes.rounding + Theme.sizes.inner_margin // qmllint disable missing-property 
     readonly property real vPadding: Theme.sizes.inner_margin // qmllint disable missing-property
 
-    implicitWidth: contentRect.implicitWidth + hPadding * 2
-    implicitHeight: visible ? contentRect.implicitHeight + vPadding * 2 : 1
+    implicitWidth: tooltipWidth + hPadding * 2
+    implicitHeight: visible ? tooltipHeight + vPadding * 2 : 1
 
     color: "transparent"
 

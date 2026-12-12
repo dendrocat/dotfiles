@@ -7,8 +7,10 @@ import Quickshell
 import qs.widgets
 import qs.config
 
-StyledPopup {
+StyledTooltip {
     id: root
+
+	side: StyledTooltip.WindowSide.Right
 
     required property QsMenuHandle menuHandle
 

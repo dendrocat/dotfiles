@@ -4,10 +4,10 @@ import qs.widgets
 import qs.services
 import qs.config
 
-StyledPopup {
+StyledTooltip {
     id: root
 
-    side: StyledPopup.WindowSide.Right
+    side: StyledTooltip.WindowSide.Center
 
     ColumnLayout {
         id: layout

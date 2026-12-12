@@ -1,14 +1,27 @@
+import QtQuick
 import qs.widgets
 import qs.services
 
-StyledPopup {
+StyledTooltip {
     id: root
 
-    side: StyledPopup.WindowSide.Right
+    side: StyledTooltip.WindowSide.Center
 
     StyledText {
-        id: text
+        id: value
 		anchors.centerIn: parent
+		width: metrics.width
+		horizontalAlignment: Text.AlignHCenter
 		text: `${Math.round(BrightnessService.brightness * 100)}%`
     }
+
+	TextMetrics {
+		id: metrics
+		
+		text: "000%"
+		font {
+			family: value.font.family
+			pixelSize: value.font.pixelSize
+		}
+	}
 }
