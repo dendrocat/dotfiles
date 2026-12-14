@@ -18,6 +18,7 @@ StyledPopup {
     function open() {
         root.visible = true;
         root.menuOpened(root);
+		closeTimer.start();
     }
 
     function close() {
@@ -36,9 +37,7 @@ StyledPopup {
     color: "transparent"
 
     component NoAnim: Transition {
-        PropertyAnimation {
-            duration: 0
-        }
+        PropertyAnimation { duration: 0 }
     }
 
     MouseArea {

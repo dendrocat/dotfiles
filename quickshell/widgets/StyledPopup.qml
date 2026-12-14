@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import qs.widgets
 import qs.config
 
 PopupWindow {
@@ -9,24 +8,14 @@ PopupWindow {
     required property Item anchorItem
     default property alias contentData: content.data
 
-    enum WindowSide {
-        Left,
-        Center,
-        Right
-    }
-    property var side: StyledPopup.WindowSide.Left
-    property bool isLeft: side === StyledPopup.WindowSide.Left
-    property bool isCenter: side === StyledPopup.WindowSide.Center
-    property bool isRight: side === StyledPopup.WindowSide.Right
+    property real rounding: Theme.sizes.rounding
+    property real padding: Theme.sizes.inner_margin * 2
 
-    property real tooltipWidth: contentRect.implicitWidth
-    property real tooltipHeight: contentRect.implicitHeight
+    readonly property real popupWidth: contentRect.implicitWidth + padding * 2
+    readonly property real popupHeight: contentRect.implicitHeight + padding * 2
 
-    readonly property real hPadding: Theme.sizes.rounding + Theme.sizes.inner_margin // qmllint disable missing-property 
-    readonly property real vPadding: Theme.sizes.inner_margin // qmllint disable missing-property
-
-    implicitWidth: contentRect.implicitWidth + hPadding * 2
-    implicitHeight: visible ? contentRect.implicitHeight + vPadding * 2 : 1
+    implicitWidth: popupWidth + (popupWidth % 2)
+    implicitHeight: visible ? popupHeight + (popupHeight % 2) : 1
 
     color: "transparent"
 
@@ -37,67 +26,32 @@ PopupWindow {
 
     component Anim: PropertyAnimation {
         duration: 240
-        easing.type: Easing.OutQuad
+        easing.type: Easing.InOutSine
     }
     Behavior on implicitHeight { Anim {} }
-
     Behavior on implicitWidth { Anim {} }
 
     anchor {
         item: root.anchorItem
-        rect.x: {
-            if (isLeft) return -Theme.sizes.rounding; // qmllint disable missing-property
-            if (isCenter) return anchorItem.width / 2;
-            return anchorItem.width + Theme.sizes.rounding; // qmllint disable missing-property
+        rect {
+            x: anchorItem.width / 2
+            y: Theme.sizes.height - shift.y + 2
         }
-        rect.y: Theme.sizes.height - shift.y // qmllint disable missing-property
-        edges: { // qmllint disable missing-type
-            if (isLeft)
-                return Edges.Top | Edges.Left;
-            if (isCenter)
-                return Edges.Top;
-            return Edges.Top | Edges.Right;
-        }
-        gravity: { // qmllint disable missing-type
-            if (isLeft)
-                return Edges.Bottom | Edges.Right;
-            if (isCenter)
-                return Edges.Bottom;
-            return Edges.Bottom | Edges.Left;
-        }
+        edges: Edges.Top
+        gravity: Edges.Bottom
     }
 
     Item {
         id: background
         anchors.fill: parent
+
         Rectangle {
             anchors.fill: parent
-            anchors.leftMargin: Theme.sizes.rounding // qmllint disable missing-property
-            anchors.rightMargin: Theme.sizes.rounding // qmllint disable missing-property
-
-            bottomLeftRadius: 5
-            bottomRightRadius: 5
-
             color: Theme.colors.bg
-        }
+            radius: root.rounding
 
-        RoundCorner {
-            corner: RoundCorner.CornerEnum.TopRight
-            implicitSize: Theme.sizes.rounding // qmllint disable missing-property
-
-            anchors.right: parent.left
-            anchors.rightMargin: -Theme.sizes.rounding // qmllint disable missing-property
-
-            color: Theme.colors.bg
-        }
-        RoundCorner {
-            corner: RoundCorner.CornerEnum.TopLeft
-            implicitSize: Theme.sizes.rounding // qmllint disable missing-property
-
-            anchors.left: parent.right
-            anchors.leftMargin: -Theme.sizes.rounding // qmllint disable missing-property
-
-            color: Theme.colors.bg
+            border.width: 1
+            border.color: Theme.colors.sep
         }
     }
 
@@ -105,13 +59,9 @@ PopupWindow {
         id: contentRect
 
         anchors {
-			top: parent.top
-			left: parent.left 
-
-            leftMargin: root.hPadding
-            rightMargin: root.hPadding
-            topMargin: root.vPadding
-            bottomMargin: root.vPadding
+            top: parent.top
+            left: parent.left
+            margins: root.padding
         }
 
         color: "transparent"
@@ -123,7 +73,7 @@ PopupWindow {
 
         Item {
             id: content
-			anchors.centerIn: parent
+            anchors.centerIn: parent
         }
     }
 }

@@ -1,10 +1,10 @@
 import qs.widgets
 import qs.services
 
-StyledPopup {
+StyledTooltip {
     id: root
 
-    side: StyledPopup.WindowSide.Right
+    side: StyledTooltip.WindowSide.Right
 
     StyledText {
         id: text

@@ -4,10 +4,10 @@ import qs.widgets
 import qs.services
 import qs.config
 
-StyledPopup {
+StyledTooltip {
     id: root
 
-    side: StyledPopup.WindowSide.Right
+    side: StyledTooltip.WindowSide.Right
 
     readonly property bool connected: NetworkService.isConnected
 
