@@ -880,3 +880,14 @@ exts = [
 	{ name = "graphql", text = "", fg = "#ed8796" },
 	{ name = "cmake", text = "", fg = "#cad3f5" },
 ]
+
+[git]
+unknown_sign  = ""
+ignored_sign = "◌"
+untracked_sign = "★"
+unstaged_sign = "✗"
+staged_sign = "✔"
+added_sign = "✔"
+deleted_sign  = ""
+updated_sign = "✗"
+clean_sign    = ""
