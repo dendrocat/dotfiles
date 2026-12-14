@@ -7,10 +7,8 @@ import Quickshell
 import qs.widgets
 import qs.config
 
-StyledTooltip {
+StyledPopup {
     id: root
-
-	side: StyledTooltip.WindowSide.Right
 
     required property QsMenuHandle menuHandle
 
@@ -20,6 +18,7 @@ StyledTooltip {
     function open() {
         root.visible = true;
         root.menuOpened(root);
+		closeTimer.start();
     }
 
     function close() {
@@ -38,9 +37,7 @@ StyledTooltip {
     color: "transparent"
 
     component NoAnim: Transition {
-        PropertyAnimation {
-            duration: 0
-        }
+        PropertyAnimation { duration: 0 }
     }
 
     MouseArea {

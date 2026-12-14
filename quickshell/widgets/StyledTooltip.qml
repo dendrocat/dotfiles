@@ -9,11 +9,7 @@ PopupWindow {
     required property Item anchorItem
     default property alias contentData: content.data
 
-    enum WindowSide {
-        Left,
-        Center,
-        Right
-    }
+    enum WindowSide { Left, Center, Right }
     property var side: StyledTooltip.WindowSide.Left
     property bool isLeft: side === StyledTooltip.WindowSide.Left
     property bool isCenter: side === StyledTooltip.WindowSide.Center
