@@ -35,7 +35,7 @@ StyledTooltip {
             text: `Usage: ${BatteryService.energyRate.toFixed(2)} W`
         }
         StyledText {
-            text: `Condition: ${BatteryService.health.toFixed(2)}%`
+            text: `Condition: ${BatteryService.health.toFixed(2)} %`
         }
     }
 }

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.config
-import qs.widgets
 
 Item {
     id: root
@@ -35,8 +34,13 @@ Item {
     RowLayout {
         id: centerContent
         anchors.centerIn: parent
+		spacing: Theme.sizes.spacing
+
+		Cpu {}
 
         ClockWidget {}
+
+		Memory {}
     }
 
     // Right

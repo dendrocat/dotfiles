@@ -10,7 +10,7 @@ StyledText {
 
     text: icon
 
-	anchors.horizontalCenterOffset: -1.0
+	anchors.horizontalCenterOffset: 0
 	anchors.verticalCenterOffset: 0.5
 
     font {

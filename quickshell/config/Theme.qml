@@ -20,7 +20,7 @@ Singleton {
             property int normal: 16
             property int large: 18
 
-            property int icon: 19
+            property int icon: 18
         }
     }
 
