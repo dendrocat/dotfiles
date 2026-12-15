@@ -20,7 +20,7 @@ Singleton {
         memInfo.reload();
         const text = memInfo.text();
         memory.total = Number(text.match(/MemTotal: *(\d+)/)?.[1] ?? 1);
-        memory.free = Number(text.match(/MemFree: *(\d+)/)?.[1] ?? 0);
+        memory.free = Number(text.match(/MemAvailable: *(\d+)/)?.[1] ?? 0);
 
         swap.total = Number(text.match(/SwapTotal: *(\d+)/)?.[1] ?? 1);
         swap.free = Number(text.match(/SwapFree: *(\d+)/)?.[1] ?? 0);
