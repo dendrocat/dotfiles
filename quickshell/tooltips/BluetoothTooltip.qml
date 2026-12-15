@@ -32,7 +32,10 @@ StyledTooltip {
 
         StyledText {
             text: {
-                const deviceStrings = BluetoothService.connectedDevices.map((d, idx) => `${String(idx + 1).padStart(2, ' ')}. ${d.name} (${Math.round(d.battery * 100)}%)`);
+				const deviceStrings = BluetoothService.connectedDevices.map((d, idx) => {
+					const charge = d.batteryAvailable ? `(${Math.round(d.battery * 100)} %)` : ''
+					return `${String(idx + 1).padStart(2, ' ')}. ${d.name} ${charge}`
+				});
                 return deviceStrings.join("\n");
             }
             visible: !root.noConnected
