@@ -19,6 +19,8 @@ Singleton {
             property int small: 15
             property int normal: 16
             property int large: 18
+			property int larger: 20
+			property int largest: 22
 
             property int icon: 18
         }
@@ -36,6 +38,8 @@ Singleton {
 
 		readonly property int edge: 35
 		readonly property int edgeRounding: 15
+
+		readonly property int button_padding: 10
     }
 
     readonly property ThemeColors colors: ThemeColors {}

@@ -3,8 +3,9 @@ import Quickshell
 import QtQuick
 
 import "Statusbar"
+import "Polkit"
 
 ShellRoot {
-	// TODO: Polkit
     Statusbar {}
+	PolkitPanel {}
 }
