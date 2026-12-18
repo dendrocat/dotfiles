@@ -9,11 +9,11 @@ Singleton {
 
     property MaterialYouPallete pallete: MaterialYouPallete {}
 
-    function lerpSmoothed(c1, c2, t) {
+    function lerpSmoothed(c1: color, c2: color, t: real): color {
         let smooth = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         return lerp(c1, c2, smooth);
     }
-    function lerp(c1, c2, t) {
+    function lerp(c1: color, c2: color, t: real): color {
 		return Qt.rgba(
 			c1.r + (c2.r - c1.r) * t,
 			c1.g + (c2.g - c1.g) * t,
@@ -21,10 +21,14 @@ Singleton {
 			c1.a + (c2.a - c1.a) * t);
     }
 
+    function rgba(r: real, g: real, b: real, a: real): color {
+        return Qt.rgba(r, g, b, a);
+    }
+
     function load(data): void {
         var json = JSON.parse(data);
         for (const [key, value] of Object.entries(json)) {
-			if (!pallete.hasOwnProperty(key)) continue;
+            if (!pallete.hasOwnProperty(key)) continue;
             pallete[key] = value;
         }
     }

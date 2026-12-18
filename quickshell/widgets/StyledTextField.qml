@@ -5,14 +5,40 @@ import qs.config
 TextField {
 	id: root
 
-	selectedTextColor: Theme.colors.fg
-	placeholderTextColor: Theme.colors.on_bg
-	selectionColor: Theme.colors.on_bg
+	property real size: Theme.font.sizes.normal
+
+	color: Theme.colors.fg
+	selectedTextColor: Colors.pallete.on_primary
+	placeholderTextColor: Colors.pallete.on_secondary_fixed_variant
+	selectionColor: Theme.colors.fg
+
+	property int hPadding: Theme.sizes.rounding
+	property int vPadding: Theme.sizes.inner_margin
+	leftPadding: hPadding
+	rightPadding: hPadding
+	topPadding: vPadding
+	bottomPadding: vPadding
+
+	property alias border: back.border 
 
 	font {
 		family: Theme.font.family.normal
-		pixelSize: Theme.font.sizes.small
+		pixelSize: root.size
 		hintingPreference: Font.PreferFullHinting
 	}
 	wrapMode: TextEdit.Wrap
+
+	background: Rectangle {
+		id: back
+		color: Theme.colors.on_bg
+		radius: Theme.sizes.rounding
+
+		Behavior on border.color { ColorAnim {} }
+	}
+
+    component ColorAnim: ColorAnimation {
+        duration: 500
+        easing.type: Easing.InExpo
+    }
+	Behavior on color { ColorAnim {} }
 }
