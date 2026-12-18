@@ -17,6 +17,8 @@ RoundButton {
 
     font.pixelSize: root.size
 
+	opacity: enabled ? 1 : 0.5
+
     background: Rectangle {
         anchors.fill: parent
         color: root.hovered ? root.hoveredColor : root.color
