@@ -6,7 +6,7 @@ RoundButton {
     id: root
     hoverEnabled: true
 
-    padding: Theme.sizes.button_padding
+    padding: Theme.sizes.buttonPadding
     radius: Theme.sizes.rounding
 
     property color color: "transparent"
@@ -19,7 +19,10 @@ RoundButton {
 
 	opacity: enabled ? 1 : 0.5
 
+    property alias border: back.border
+
     background: Rectangle {
+		id: back
         anchors.fill: parent
         color: root.hovered ? root.hoveredColor : root.color
         radius: root.radius

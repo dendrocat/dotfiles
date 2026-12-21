@@ -8,6 +8,7 @@ Singleton {
     id: root
 
     property MaterialYouPallete pallete: MaterialYouPallete {}
+	property string image: ""
 
     function lerpSmoothed(c1: color, c2: color, t: real): color {
         let smooth = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -31,6 +32,7 @@ Singleton {
             if (!pallete.hasOwnProperty(key)) continue;
             pallete[key] = value;
         }
+		image = json["image"]
     }
 
     FileView {

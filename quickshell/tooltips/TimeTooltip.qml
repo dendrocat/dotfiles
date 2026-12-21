@@ -9,6 +9,6 @@ StyledTooltip {
     StyledText {
         id: text
 		anchors.centerIn: parent
-        text: DateTime.long_date
+        text: DateTime.longDate
     }
 }

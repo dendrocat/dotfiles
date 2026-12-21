@@ -12,7 +12,11 @@ TextField {
     placeholderTextColor: Colors.pallete.on_secondary_fixed_variant
     selectionColor: Theme.colors.fg
 
-    property int hPadding: Theme.sizes.rounding
+	property color backgroundColor: Theme.colors.on_bg
+
+	property int radius: Theme.sizes.rounding
+
+    property int hPadding: root.radius
     property int vPadding: Theme.sizes.inner_margin
     leftPadding: hPadding
     rightPadding: hPadding
@@ -30,8 +34,8 @@ TextField {
 
     background: Rectangle {
         id: back
-        color: Theme.colors.on_bg
-        radius: Theme.sizes.rounding
+        color: root.backgroundColor
+        radius: root.radius
 
         border {
             color: Theme.colors.sep

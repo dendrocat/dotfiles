@@ -39,7 +39,7 @@ Singleton {
 		readonly property int edge: 35
 		readonly property int edgeRounding: 15
 
-		readonly property int button_padding: 10
+		readonly property int buttonPadding: 10
     }
 
     readonly property ThemeColors colors: ThemeColors {}
