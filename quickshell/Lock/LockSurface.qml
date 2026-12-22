@@ -14,14 +14,9 @@ Item {
     id: root
     required property LockContext context
 
-    property color backgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.55)
-    property int buttonHPadding: 5
-    property int buttonVPadding: 10
-    property int buttonIconSize: 20
-	property var buttonBorder: QtObject {
-		property color color: Theme.colors.sep
-		property int width: 1
-	}
+    property color backgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.45)
+
+	property real edgeWidth: Theme.sizes.edge * 1.1
 
     Item {
         id: background
@@ -116,20 +111,21 @@ Item {
 
         Item {
             id: statusBack
-            implicitWidth: leftRect.implicitWidth + Theme.sizes.edge
-            implicitHeight: leftRect.implicitHeight + Theme.sizes.rounding
+            implicitWidth: leftRect.implicitWidth + leftEdge.implicitWidth
+            implicitHeight: leftRect.implicitHeight + leftCorner.implicitSize
 
             Rectangle {
                 id: leftRect
                 anchors.left: parent.left
                 anchors.bottom: parent.bottom
 
-                implicitWidth: statusItems.implicitWidth + Theme.sizes.margin
-                implicitHeight: statusItems.implicitHeight + Theme.sizes.inner_margin
+                implicitWidth: statusItems.implicitWidth + Theme.sizes.margin * 1.5
+                implicitHeight: statusItems.implicitHeight + 2 * Theme.sizes.inner_margin
                 color: root.backgroundColor
             }
 
             RoundCorner {
+                id: leftCorner
                 anchors.top: parent.top
                 anchors.left: parent.left
 
@@ -139,11 +135,12 @@ Item {
             }
 
             BarEdge {
+                id: leftEdge
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
 
                 edgeHeight: leftRect.implicitHeight
-                edgeWidth: Theme.sizes.edge
+                edgeWidth: root.edgeWidth
 
                 side: BarEdge.Side.BottomLeft
                 color: root.backgroundColor
@@ -153,8 +150,8 @@ Item {
         RowLayout {
             id: statusItems
             anchors.centerIn: parent
-            anchors.horizontalCenterOffset: -Theme.sizes.edge / 4
-            anchors.verticalCenterOffset: Theme.sizes.rounding / 2
+            anchors.horizontalCenterOffset: -leftEdge.implicitWidth / 4
+            anchors.verticalCenterOffset: leftCorner.implicitSize / 2
 
             implicitHeight: Theme.sizes.height
             spacing: Theme.sizes.spacing
@@ -192,8 +189,8 @@ Item {
 
         Item {
             id: powersBack
-            implicitWidth: rightRect.implicitWidth + Theme.sizes.edge * 1.5
-            implicitHeight: rightRect.implicitHeight + Theme.sizes.rounding
+            implicitWidth: rightRect.implicitWidth + rightEdge.implicitWidth
+            implicitHeight: rightRect.implicitHeight + rightCorner.implicitSize
 
             Rectangle {
                 id: rightRect
@@ -201,11 +198,12 @@ Item {
                 anchors.bottom: parent.bottom
 
                 implicitWidth: powerButtons.implicitWidth + Theme.sizes.margin
-                implicitHeight: powerButtons.implicitHeight + Theme.sizes.inner_margin
+                implicitHeight: powerButtons.implicitHeight + 2 * Theme.sizes.inner_margin
                 color: root.backgroundColor
             }
 
             RoundCorner {
+                id: rightCorner
                 anchors.top: parent.top
                 anchors.right: parent.right
 
@@ -215,11 +213,12 @@ Item {
             }
 
             BarEdge {
+                id: rightEdge
                 anchors.left: parent.left
                 anchors.bottom: parent.bottom
 
                 edgeHeight: rightRect.implicitHeight
-                edgeWidth: Theme.sizes.edge * 1.5
+                edgeWidth: root.edgeWidth
 
                 side: BarEdge.Side.BottomRight
                 color: root.backgroundColor
@@ -229,36 +228,58 @@ Item {
         RowLayout {
             id: powerButtons
             anchors.centerIn: parent
-            anchors.horizontalCenterOffset: Theme.sizes.edge / 2
-            anchors.verticalCenterOffset: Theme.sizes.rounding / 2
+            anchors.horizontalCenterOffset: rightEdge.implicitWidth / 4
+            anchors.verticalCenterOffset: rightCorner.implicitSize / 2
 
             spacing: Theme.sizes.spacing
 
-			Repeater {
-				model: ["logout", "bedtime", "power_settings_new", "cached"]
+            Repeater {
+                model: [
+                    { icon: "bedtime", fg: Theme.colors.fg,  clicked: () => SessionService.suspend() },
+                    { icon: "logout", fg: Theme.colors.fg, clicked: () => SessionService.logout() },
+                    { icon: "power_settings_new", fg: Theme.colors.error, clicked: () => SessionService.shutdown() },
+                    { icon: "cached", fg: Theme.colors.error, clicked: () => SessionService.reboot() }
+                ]
 
-				StyledButton {
-					id: powerButton
-					required property var modelData
-					padding: root.buttonHPadding
-					contentItem: Icon {
-						anchors.centerIn: parent
-						icon: powerButton.modelData
-						size: root.buttonIconSize
+                StyledButton {
+                    id: powerButton
+                    required property var modelData
+					Layout.topMargin: -2
+					Layout.bottomMargin: -2
+                    hPadding: 2
+                    vPadding: -3.5
+                    contentItem: Icon {
+                        anchors.centerIn: parent
+                        topPadding: powerButton.vPadding
+                        leftPadding: powerButton.hPadding
+                        rightPadding: powerButton.hPadding
+                        bottomPadding: powerButton.vPadding
+
+                        icon: powerButton.modelData.icon
+						color: powerButton.textColor
+                        size: 21
+                    }
+                    border.width: 0
+
+					textColor: modelData.fg
+					hoveredColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.2)
+
+                    onClicked: () => modelData.clicked()
+					onHoveredChanged: {
+						if (hovered) return;
+						input.forceActiveFocus();
 					}
-					border.color: root.buttonBorder.color
-					border.width: root.buttonBorder.width
-				}
-			}
+                }
+            }
         }
     }
 
-	Connections {
-		target: root.context
-		function onFailed() {
-			input.text = ""
-		}
-	}
+    Connections {
+        target: root.context
+        function onFailed() {
+            input.text = "";
+        }
+    }
 
     Component.onCompleted: {
         input.forceActiveFocus();

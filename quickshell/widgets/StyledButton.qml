@@ -6,7 +6,9 @@ RoundButton {
     id: root
     hoverEnabled: true
 
-    padding: Theme.sizes.buttonPadding
+	property real hPadding: Theme.sizes.buttonPadding
+	property real vPadding: Theme.sizes.buttonPadding
+
     radius: Theme.sizes.rounding
 
     property color color: "transparent"
@@ -32,8 +34,11 @@ RoundButton {
     }
 
     contentItem: StyledText {
-        anchors.centerIn: root
-        anchors.margins: root.padding
+		anchors.centerIn: parent
+		topPadding: root.vPadding
+		leftPadding: root.hPadding
+		rightPadding: root.hPadding
+		bottomPadding: root.vPadding
 
         text: root.text
         color: root.textColor
