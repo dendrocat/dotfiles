@@ -295,10 +295,24 @@ Item {
         }
     }
 
+	Timer {
+		id: colorTimer
+		interval: 1000
+		repeat: false
+		running: false
+		onTriggered: {
+			input.color = Theme.colors.fg
+			input.border.color = root.borderColor
+		}
+	}
+
     Connections {
         target: root.context
         function onFailed() {
             input.text = "";
+			input.color = Theme.colors.error
+			input.border.color = Theme.colors.error
+			colorTimer.restart();
         }
     }
 

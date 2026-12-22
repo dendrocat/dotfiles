@@ -47,7 +47,7 @@ TextField {
 
     component ColorAnim: ColorAnimation {
         duration: 500
-        easing.type: Easing.InExpo
+        easing.type: Easing.InSine
     }
     Behavior on color { ColorAnim {} }
 }
