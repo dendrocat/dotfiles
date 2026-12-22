@@ -15,8 +15,10 @@ Item {
     required property LockContext context
 
     property color backgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.45)
+    property color borderColor: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
+    property color inputBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.7)
 
-	property real edgeWidth: Theme.sizes.edge * 1.1
+    property real edgeWidth: Theme.sizes.edge * 1.1
 
     Item {
         id: background
@@ -60,11 +62,8 @@ Item {
         horizontalAlignment: Text.AlignHCenter
 
         color: Theme.colors.fg
-        backgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.7)
-
-        border {
-            color: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
-        }
+        backgroundColor: root.inputBackgroundColor
+        border.color: root.borderColor
 
         cursorDelegate: Item {}
 
@@ -74,30 +73,51 @@ Item {
         echoMode: TextInput.Password
     }
 
-    ColumnLayout {
-        id: time
+    Rectangle {
         anchors.centerIn: parent
         anchors.verticalCenterOffset: -parent.height * 0.2
-        spacing: -10
 
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            text: DateTime.longTime
-            size: 110
+        implicitHeight: time.implicitHeight + 2 * Theme.sizes.margin
+        implicitWidth: metrics.width + 2 * Theme.sizes.margin
+		radius: Theme.sizes.rounding * 2
 
-            weight: Font.ExtraBold
-            style: Text.Raised
-            styleColor: Theme.colors.bg
+        color: root.inputBackgroundColor
+		border.color: root.borderColor
+		border.width: 2
+
+        TextMetrics {
+            id: metrics
+            text: "00:00:00"
+			font.family: Theme.font.family.normal
+            font.pixelSize: 160
+            font.weight: Font.ExtraBold
         }
 
-        StyledText {
-            Layout.alignment: Qt.AlignHCenter
-            text: DateTime.longDate.charAt(0).toUpperCase() + DateTime.longDate.slice(1)
-            size: 30
+        ColumnLayout {
+            id: time
+            anchors.centerIn: parent
+            spacing: -20
 
-            weight: Font.ExtraBold
-            style: Text.Raised
-            styleColor: Theme.colors.bg
+            StyledText {
+                id: timeText
+                Layout.alignment: Qt.AlignHCenter
+                text: DateTime.longTime
+                size: 160
+
+                weight: Font.ExtraBold
+                style: Text.Raised
+                styleColor: Theme.colors.bg
+            }
+
+            StyledText {
+                Layout.alignment: Qt.AlignHCenter
+                text: DateTime.longDate.charAt(0).toUpperCase() + DateTime.longDate.slice(1)
+                size: 40
+
+                weight: Font.ExtraBold
+                style: Text.Raised
+                styleColor: Theme.colors.bg
+            }
         }
     }
 
@@ -235,17 +255,17 @@ Item {
 
             Repeater {
                 model: [
-                    { icon: "bedtime", fg: Theme.colors.fg,  clicked: () => SessionService.suspend() },
-                    { icon: "logout", fg: Theme.colors.fg, clicked: () => SessionService.logout() },
-                    { icon: "power_settings_new", fg: Theme.colors.error, clicked: () => SessionService.shutdown() },
-                    { icon: "cached", fg: Theme.colors.error, clicked: () => SessionService.reboot() }
+                    { icon: "bedtime",				fg: Theme.colors.fg,	clicked: () => SessionService.suspend() },
+                    { icon: "logout",				fg: Theme.colors.fg,	clicked: () => SessionService.logout() },
+                    { icon: "power_settings_new",	fg: Theme.colors.error, clicked: () => SessionService.shutdown() },
+                    { icon: "cached",				fg: Theme.colors.error, clicked: () => SessionService.reboot() }
                 ]
 
                 StyledButton {
                     id: powerButton
                     required property var modelData
-					Layout.topMargin: -2
-					Layout.bottomMargin: -2
+                    Layout.topMargin: -2
+                    Layout.bottomMargin: -2
                     hPadding: 2
                     vPadding: -3.5
                     contentItem: Icon {
@@ -256,19 +276,20 @@ Item {
                         bottomPadding: powerButton.vPadding
 
                         icon: powerButton.modelData.icon
-						color: powerButton.textColor
+                        color: powerButton.textColor
                         size: 21
                     }
                     border.width: 0
 
-					textColor: modelData.fg
-					hoveredColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.2)
+                    textColor: modelData.fg
+                    hoveredColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.2)
 
                     onClicked: () => modelData.clicked()
-					onHoveredChanged: {
-						if (hovered) return;
-						input.forceActiveFocus();
-					}
+                    onHoveredChanged: {
+                        if (hovered)
+                            return;
+                        input.forceActiveFocus();
+                    }
                 }
             }
         }
