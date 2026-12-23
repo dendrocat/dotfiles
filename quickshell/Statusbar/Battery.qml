@@ -22,7 +22,7 @@ MouseArea {
     ClippedProgressBar {
         id: bar
         anchors.centerIn: parent
-        implicitWidth: Theme.sizes.inner_height * 2 // qmllint disable missing-property
+        implicitWidth: metrics.width + icon.size + 2 * Theme.sizes.inner_margin // qmllint disable missing-property
         implicitHeight: root.implicitHeight * 0.9 // qmllint disable missing-property
 
         value: root.value
@@ -39,13 +39,12 @@ MouseArea {
         RowLayout {
             id: row
             anchors.centerIn: parent
-            implicitHeight: Math.max(parent.implicitHeight, icon.implicitHeight)
 
             spacing: 2
 
             Icon {
                 id: icon
-                Layout.leftMargin: -4
+                Layout.leftMargin: -2
                 Layout.topMargin: 1
 
                 icon: root.isCharging ? "bolt" : "usb"
@@ -55,8 +54,18 @@ MouseArea {
                 visible: root.isCharging || root.isPlugged
             }
 
+			TextMetrics {
+				id: metrics
+				text: "100"
+				font.family: Theme.font.family.normal
+				font.pixelSize: Theme.font.sizes.normal
+			}
+
             StyledText {
-                Layout.topMargin: 2.5
+				Layout.topMargin: 2.5
+				Layout.preferredWidth: metrics.width
+				horizontalAlignment: Text.AlignHCenter
+
                 text: Math.round(root.value * 100)
 
                 color: Colors.lerpSmoothed(Theme.colors.fg, Theme.colors.bg, Utils.normalize(root.value, 0.3, 0.6))
