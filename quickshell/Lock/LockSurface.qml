@@ -16,8 +16,8 @@ Item {
 
     property color backgroundDimColor: Colors.lerp(Theme.colors.bg, "transparent", 0.8)
     property color panelBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.45)
-    property color panelBorderColor: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
     property color inputBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.7)
+    property color inputBorderColor: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
 
     property real edgeWidth: Theme.sizes.edge * 1.1
 
@@ -66,7 +66,7 @@ Item {
 
         color: Theme.colors.fg
         backgroundColor: root.inputBackgroundColor
-        border.color: root.panelBorderColor
+        border.color: root.inputBorderColor
 
         cursorDelegate: Item {}
 
@@ -75,6 +75,28 @@ Item {
         }
         echoMode: TextInput.Password
     }
+
+	Rectangle {
+		id: welcome
+		anchors.horizontalCenter: parent.horizontalCenter
+		anchors.bottom: input.top
+		anchors.bottomMargin: 10
+
+		implicitHeight: welcomeText.implicitHeight + Theme.sizes.inner_margin
+		implicitWidth: welcomeText.implicitWidth + 4 * Theme.sizes.inner_margin
+		radius: implicitHeight
+
+		color: root.panelBackgroundColor
+		border.color: root.inputBorderColor
+		border.width: 2
+
+		StyledText {
+			id: welcomeText
+			anchors.centerIn: parent
+
+			text: `С возращением, ${Utils.capitalize(Quickshell.env("USER"))}`
+		}
+	}
 
     Item {
         anchors.centerIn: parent
@@ -94,7 +116,7 @@ Item {
         ColumnLayout {
             id: time
             anchors.fill: parent
-            spacing: -20
+            spacing: -30
 
             StyledText {
                 id: timeText
@@ -109,7 +131,7 @@ Item {
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                text: DateTime.longDate.charAt(0).toUpperCase() + DateTime.longDate.slice(1)
+                text: Utils.capitalize(DateTime.longDate)
                 size: 40
 
                 weight: Font.ExtraBold
@@ -300,7 +322,7 @@ Item {
         running: false
         onTriggered: {
             input.color = Theme.colors.fg;
-            input.border.color = root.panelBorderColor;
+            input.border.color = root.inputBorderColor;
         }
     }
 
