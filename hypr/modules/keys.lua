@@ -71,7 +71,7 @@ hl.bind("Print", function()
 end, { description = "Take screenshot" })
 
 -- Lock screen
-hl.bind(mod .. " + F10", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
+hl.bind(mod .. " + F10", hl.dsp.exec_cmd(qsIpc .. "session lock"), { description = "Lock screen" })
 
 -- Cliphistory
 hl.bind(mod .. " + V", hl.dsp.exec_cmd(LAUNCHER .. " cliphist"), { description = "Open clipboard history" })

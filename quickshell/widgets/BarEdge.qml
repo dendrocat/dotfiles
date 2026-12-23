@@ -6,9 +6,10 @@ import qs.config
 Item {
     id: root
 
-    enum Side { Left, Right }
-    property var side: BarEdge.Side.Left
-    readonly property bool isLeft: side === BarEdge.Side.Left
+    enum Side { TopLeft, TopRight, BottomLeft, BottomRight }
+    property var side: BarEdge.Side.TopLeft
+    readonly property bool isLeft: side === BarEdge.Side.TopLeft || side === BarEdge.Side.BottomLeft
+    readonly property bool isBottom: side === BarEdge.Side.BottomLeft || side === BarEdge.Side.BottomRight
 
     property int edgeHeight: Theme.sizes.height
     implicitHeight: edgeHeight
@@ -54,6 +55,11 @@ Item {
         layer.enabled: true
         layer.smooth: true
         preferredRendererType: Shape.CurveRenderer
+
+		transform: Scale {
+			origin.y: root._h / 2
+			yScale: root.isBottom ? -1 : 1
+		}
 
         ShapePath {
             fillColor: root.color

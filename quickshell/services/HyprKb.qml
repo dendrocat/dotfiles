@@ -8,6 +8,7 @@ Singleton {
     id: root
 
     property string layout: "Eng";
+	property string fullLayout: "English (US)"
 
     Connections {
         target: Hyprland;
@@ -15,8 +16,8 @@ Singleton {
             if (event.name !== "activelayout") return;
 
             const data = event.data;
-            const full_layout = data.slice(data.indexOf(",") + 1);
-			root.layout = full_layout.slice(0, 3)
+            root.fullLayout = data.slice(data.indexOf(",") + 1);
+			root.layout = root.fullLayout.slice(0, 3)
         }
     }
 }

@@ -6,20 +6,14 @@ uptime="`uptime -p | sed 's/up //g'`"
 
 # Options
 lock=' '
-cmd_lock="loginctl lock-session"
-
 suspend=' '
-cmd_suspend="systemctl suspend"
-
 logout='󰍃 '
-cmd_logout="hyprctl dispatch 'hl.dsp.exit()'"
-
 shutdown='󰐥 '
-cmd_shutdown="shutdown now"
-
 reboot=' '
-cmd_reboot="systemctl reboot"
 
+ipc() {
+	qs ipc call session $1
+}
 
 # Rofi CMD
 rofi_cmd() {
@@ -36,9 +30,9 @@ run_rofi() {
 # Actions
 chosen="$(run_rofi)"
 case ${chosen} in
-    $lock) eval "$cmd_lock" ;;
-    $suspend) eval "$cmd_suspend" ;;
-    $logout) eval "$cmd_logout" ;;
-    $shutdown) eval "$cmd_shutdown"	;;
-    $reboot) eval "$cmd_reboot";;
+    $lock) ipc lock ;;
+    $suspend) ipc suspend ;;
+    $logout) ipc logout ;;
+    $shutdown) ipc shutdown	;;
+    $reboot) ipc reboot ;;
 esac

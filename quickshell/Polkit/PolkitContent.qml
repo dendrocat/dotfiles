@@ -156,7 +156,7 @@ Item {
 
     Timer {
         id: colorTimer
-        interval: 500
+        interval: 1000
         repeat: false
         running: false
         onTriggered: {

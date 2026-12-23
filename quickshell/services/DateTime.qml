@@ -4,8 +4,9 @@ import QtQuick
 import Quickshell
 
 Singleton {
-    readonly property var clock: SystemClock {
-        precision: SystemClock.Minutes
+    SystemClock {
+		id: clock
+        precision: SystemClock.Seconds
     }
 
     function format(formattingDate: date, format: string): string {
@@ -13,8 +14,9 @@ Singleton {
     }
 
     readonly property string time: format(clock.date, "hh:mm")
+    readonly property string longTime: format(clock.date, "hh:mm:ss")
     readonly property string date: format(clock.date, "dd.MM.yyyy")
-    readonly property string long_date: format(clock.date, "dddd, d MMMM yyyy")
+    readonly property string longDate: format(clock.date, "dddd, d MMMM yyyy")
 
     function formatSecondsTime(durationSec: int): string {
         const ms = durationSec * 1000;
