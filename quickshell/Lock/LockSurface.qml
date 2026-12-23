@@ -14,8 +14,9 @@ Item {
     id: root
     required property LockContext context
 
-    property color backgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.45)
-    property color borderColor: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
+    property color backgroundDimColor: Colors.lerp(Theme.colors.bg, "transparent", 0.8)
+    property color panelBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.45)
+    property color panelBorderColor: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
     property color inputBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.7)
 
     property real edgeWidth: Theme.sizes.edge * 1.1
@@ -45,6 +46,8 @@ Item {
             source: wallpaperTexture
             blurEnabled: true
             blur: 0.3
+            colorization: 1.0
+            colorizationColor: root.backgroundDimColor
         }
     }
 
@@ -63,7 +66,7 @@ Item {
 
         color: Theme.colors.fg
         backgroundColor: root.inputBackgroundColor
-        border.color: root.borderColor
+        border.color: root.panelBorderColor
 
         cursorDelegate: Item {}
 
@@ -73,29 +76,24 @@ Item {
         echoMode: TextInput.Password
     }
 
-    Rectangle {
+    Item {
         anchors.centerIn: parent
         anchors.verticalCenterOffset: -parent.height * 0.2
 
         implicitHeight: time.implicitHeight + 2 * Theme.sizes.margin
         implicitWidth: metrics.width + 2 * Theme.sizes.margin
-		radius: Theme.sizes.rounding * 2
-
-        color: root.inputBackgroundColor
-		border.color: root.borderColor
-		border.width: 2
 
         TextMetrics {
             id: metrics
             text: "00:00:00"
-			font.family: Theme.font.family.normal
+            font.family: Theme.font.family.normal
             font.pixelSize: 160
             font.weight: Font.ExtraBold
         }
 
         ColumnLayout {
             id: time
-            anchors.centerIn: parent
+            anchors.fill: parent
             spacing: -20
 
             StyledText {
@@ -141,7 +139,7 @@ Item {
 
                 implicitWidth: statusItems.implicitWidth + Theme.sizes.margin * 1.5
                 implicitHeight: statusItems.implicitHeight + 2 * Theme.sizes.inner_margin
-                color: root.backgroundColor
+                color: root.panelBackgroundColor
             }
 
             RoundCorner {
@@ -151,7 +149,7 @@ Item {
 
                 corner: RoundCorner.CornerEnum.BottomLeft
                 implicitSize: Theme.sizes.rounding
-                color: root.backgroundColor
+                color: root.panelBackgroundColor
             }
 
             BarEdge {
@@ -163,7 +161,7 @@ Item {
                 edgeWidth: root.edgeWidth
 
                 side: BarEdge.Side.BottomLeft
-                color: root.backgroundColor
+                color: root.panelBackgroundColor
             }
         }
 
@@ -219,7 +217,7 @@ Item {
 
                 implicitWidth: powerButtons.implicitWidth + Theme.sizes.margin
                 implicitHeight: powerButtons.implicitHeight + 2 * Theme.sizes.inner_margin
-                color: root.backgroundColor
+                color: root.panelBackgroundColor
             }
 
             RoundCorner {
@@ -229,7 +227,7 @@ Item {
 
                 corner: RoundCorner.CornerEnum.BottomRight
                 implicitSize: Theme.sizes.rounding
-                color: root.backgroundColor
+                color: root.panelBackgroundColor
             }
 
             BarEdge {
@@ -241,7 +239,7 @@ Item {
                 edgeWidth: root.edgeWidth
 
                 side: BarEdge.Side.BottomRight
-                color: root.backgroundColor
+                color: root.panelBackgroundColor
             }
         }
 
@@ -295,24 +293,24 @@ Item {
         }
     }
 
-	Timer {
-		id: colorTimer
-		interval: 1000
-		repeat: false
-		running: false
-		onTriggered: {
-			input.color = Theme.colors.fg
-			input.border.color = root.borderColor
-		}
-	}
+    Timer {
+        id: colorTimer
+        interval: 1000
+        repeat: false
+        running: false
+        onTriggered: {
+            input.color = Theme.colors.fg;
+            input.border.color = root.panelBorderColor;
+        }
+    }
 
     Connections {
         target: root.context
         function onFailed() {
             input.text = "";
-			input.color = Theme.colors.error
-			input.border.color = Theme.colors.error
-			colorTimer.restart();
+            input.color = Theme.colors.error;
+            input.border.color = Theme.colors.error;
+            colorTimer.restart();
         }
     }
 
