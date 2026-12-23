@@ -33,7 +33,7 @@ Scope {
                 anchors.left: parent.left
                 anchors.bottom: parent.bottom
 
-                implicitWidth: barContent.leftWidth + Theme.sizes.edge + Theme.sizes.margin * 1.5
+                implicitWidth: leftRect.implicitWidth + Theme.sizes.edge
                 implicitHeight: Theme.sizes.height + Theme.sizes.rounding
 
                 Rectangle {
@@ -51,7 +51,7 @@ Scope {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
 
-                    side: BarEdge.Side.Left
+                    side: BarEdge.Side.TopLeft
                     edgeHeight: Theme.sizes.height
                     edgeWidth: Theme.sizes.edge
                 }
@@ -77,7 +77,7 @@ Scope {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
 
-                implicitWidth: barContent.rightWidth + Theme.sizes.edge + Theme.sizes.margin * 1.5
+                implicitWidth: rightRect.implicitWidth + Theme.sizes.edge
                 implicitHeight: Theme.sizes.height + Theme.sizes.rounding
 
                 Rectangle {
@@ -94,7 +94,7 @@ Scope {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
 
-                    side: BarEdge.Side.Right
+                    side: BarEdge.Side.TopRight
                     edgeHeight: Theme.sizes.height
                     edgeWidth: Theme.sizes.edge
                 }
@@ -116,9 +116,7 @@ Scope {
 
 			// Center
             Item {
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
+				anchors.horizontalCenter: parent.horizontalCenter
 
                 implicitWidth: barContent.centerWidth + Theme.sizes.edge * 2 + Theme.sizes.margin * 2
                 implicitHeight: Theme.sizes.height
@@ -136,7 +134,7 @@ Scope {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
 
-                    side: BarEdge.Side.Right
+                    side: BarEdge.Side.TopRight
                     edgeHeight: parent.implicitHeight
                     edgeWidth: Theme.sizes.edge
                 }
@@ -145,7 +143,7 @@ Scope {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
 
-                    side: BarEdge.Side.Left
+                    side: BarEdge.Side.TopLeft
                     edgeHeight: parent.implicitHeight
                     edgeWidth: Theme.sizes.edge
                 }

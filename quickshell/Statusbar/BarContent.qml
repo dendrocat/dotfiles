@@ -34,7 +34,7 @@ Item {
     RowLayout {
         id: centerContent
         anchors.centerIn: parent
-		spacing: Theme.sizes.spacing
+		spacing: Theme.sizes.spacing * 1.5
 
 		Cpu {}
 
