@@ -1,6 +1,7 @@
 //@ pragma UseQApplication
-import Quickshell
 import QtQuick
+import Quickshell
+import qs.services
 
 import "Lock"
 import "Statusbar"
@@ -10,4 +11,5 @@ ShellRoot {
 	Lock {}
     Statusbar {}
 	PolkitPanel {}
+	Idle {}
 }

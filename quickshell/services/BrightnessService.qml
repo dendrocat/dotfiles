@@ -17,6 +17,7 @@ Singleton {
             onStreamFinished: {
                 const [cur, max] = text.split(" ");
                 root.brightness = cur / max;
+				root.previous = root.brightness
             }
         }
     }
@@ -26,10 +27,12 @@ Singleton {
         const rounded = Math.round(value * 100);
 
         if (Math.round(brightness * 100) === rounded) return;
-		previous = brightness;
+        let arr = ["brightnessctl", "s", `${rounded}%`];
+		if (save) {
+			previous = brightness;
+			arr.push("-s");
+		}
         brightness = value;
-		let arr = ["brightnessctl", "s", `${rounded}%`]
-		if (save) arr.push("-s")
         Quickshell.execDetached(arr);
     }
 
@@ -41,6 +44,14 @@ Singleton {
         setBrightness(brightness - Config.brightness.step); // qmllint disable missing-property
     }
 
+    function low() {
+        root.setBrightness(Config.brightness.low, true); // qmllint disable missing-property
+    }
+
+    function restore() {
+        root.setBrightness(root.previous); // qmllint disable missing-property
+    }
+
     Component.onCompleted: {
         initProc.running = true;
     }
@@ -48,9 +59,9 @@ Singleton {
     IpcHandler {
         target: "brightness"
 
-        function increment()	{ root.incrementBrightness(); }
-        function decrement()	{ root.decrementBrightness(); }
-        function low()			{ root.setBrightness(Config.brightness.low, true); } // qmllint disable missing-property
-        function restore()		{ root.setBrightness(root.previous); } // qmllint disable missing-property
+        function increment() { root.incrementBrightness(); }
+        function decrement() { root.decrementBrightness(); }
+        function low()		 { root.low(); }
+        function restore()	 { root.restore(); }
     }
 }
