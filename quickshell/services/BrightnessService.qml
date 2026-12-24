@@ -46,10 +46,12 @@ Singleton {
 
     function low() {
         root.setBrightness(Config.brightness.low, true); // qmllint disable missing-property
+		Quickshell.execDetached(["brightnessctl", "-d", "platform::kbd_backlight", "s", "0"])
     }
 
     function restore() {
         root.setBrightness(root.previous); // qmllint disable missing-property
+		Quickshell.execDetached(["brightnessctl", "-d", "platform::kbd_backlight", "s", "2"])
     }
 
     Component.onCompleted: {
