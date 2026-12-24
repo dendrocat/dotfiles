@@ -24,10 +24,10 @@ Scope {
 
         switch (action) {
 			case "lowBrightneess": BrightnessService.low(); break;
+			case "restoreBrightness": BrightnessService.restore(); break;
 			case "lock": SessionService.lock(); break;
 			case "suspend": SessionService.suspend(); break;
-			case "restoreBrightness": BrightnessService.restore(); break;
-			default: console.log(`Unknown action: ${action}`)
+			default: console.warn(`Unknown action: ${action}`)
         }
     }
 
@@ -35,7 +35,7 @@ Scope {
         model: [
             { timeout: Config.idle.lowBrightness,	action: "lowBrightneess", returnAction: "restoreBrightness" },
 			{ timeout: Config.idle.lock,			action: "lock" },
-			{ timeout: Config.idle.sleep,			action: "sleep" }
+			{ timeout: Config.idle.suspend,			action: "suspend" }
         ]
 
         delegate: IdleMonitor {

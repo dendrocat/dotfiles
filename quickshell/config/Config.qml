@@ -28,6 +28,6 @@ Singleton {
 	readonly property QtObject idle: QtObject {
 		readonly property int lowBrightness: 150
 		readonly property int lock: 300
-		readonly property int sleep: 600
+		readonly property int suspend: 600
 	}
 }
