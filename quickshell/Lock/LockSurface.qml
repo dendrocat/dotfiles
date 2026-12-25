@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Wayland
 import qs.widgets
 import qs.services
 import qs.config
@@ -15,7 +14,7 @@ Item {
     required property LockContext context
 
     property color backgroundDimColor: Colors.lerp(Theme.colors.bg, "transparent", 0.8)
-    property color panelBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.45)
+    property color panelBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.55)
     property color inputBackgroundColor: Colors.lerp(Theme.colors.on_bg, "transparent", 0.7)
     property color inputBorderColor: Colors.lerp(Theme.colors.sep, "transparent", 0.5)
 
@@ -76,27 +75,35 @@ Item {
         echoMode: TextInput.Password
     }
 
-	Rectangle {
-		id: welcome
-		anchors.horizontalCenter: parent.horizontalCenter
-		anchors.bottom: input.top
-		anchors.bottomMargin: 10
+    Rectangle {
+        id: welcome
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: input.top
+        anchors.bottomMargin: 10
 
-		implicitHeight: welcomeText.implicitHeight + Theme.sizes.inner_margin
-		implicitWidth: welcomeText.implicitWidth + 4 * Theme.sizes.inner_margin
-		radius: implicitHeight
+        implicitHeight: welcomeRow.implicitHeight + 2 * Theme.sizes.inner_margin
+        implicitWidth: welcomeRow.implicitWidth + 4 * Theme.sizes.inner_margin
+        radius: implicitHeight
 
-		color: root.panelBackgroundColor
-		border.color: root.inputBorderColor
-		border.width: 2
+        color: root.panelBackgroundColor
+        border.color: root.inputBorderColor
+        border.width: 2
 
-		StyledText {
-			id: welcomeText
-			anchors.centerIn: parent
-
-			text: `С возращением, ${Utils.capitalize(Quickshell.env("USER"))}`
-		}
-	}
+        RowLayout {
+            id: welcomeRow
+            anchors.centerIn: parent
+            spacing: 0
+            StyledText {
+                text: `С возращением, `
+                font.weight: Font.ExtraBold
+            }
+            StyledText {
+                text: Utils.capitalize(Quickshell.env("USER"))
+                font.weight: Font.ExtraBold
+                color: Colors.pallete.inverse_primary
+            }
+        }
+    }
 
     Item {
         anchors.centerIn: parent
@@ -193,7 +200,6 @@ Item {
             anchors.horizontalCenterOffset: -leftEdge.implicitWidth / 4
             anchors.verticalCenterOffset: leftCorner.implicitSize / 2
 
-            implicitHeight: Theme.sizes.height
             spacing: Theme.sizes.spacing
 
             Battery {}
@@ -237,7 +243,7 @@ Item {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
 
-                implicitWidth: powerButtons.implicitWidth + Theme.sizes.margin
+                implicitWidth: powerButtons.implicitWidth + Theme.sizes.inner_margin
                 implicitHeight: powerButtons.implicitHeight + 2 * Theme.sizes.inner_margin
                 color: root.panelBackgroundColor
             }
